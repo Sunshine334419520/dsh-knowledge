@@ -1675,6 +1675,9 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
 .kb-tab2 .x{opacity:0;border-radius:3px;padding:0 2px;line-height:1}
 .kb-tab2:hover .x,.kb-tab2.active .x{opacity:.6}
 .kb-tab2 .x:hover{opacity:1;background:var(--dsw-alias-bg-layer-2)}
+.kb-linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--dsw-alias-label-tertiary);cursor:pointer;white-space:nowrap}
+.kb-linkbtn:hover:not(:disabled){color:var(--dsw-alias-label-secondary);text-decoration:underline}
+.kb-linkbtn:disabled{cursor:default}
 .kb-statusbar{flex:none;display:flex;align-items:center;gap:14px;height:30px;padding:0 12px;border-top:1px solid var(--dsw-alias-border-l1);font-size:var(--dsw-font-xxxs-11-font-size,11px);color:var(--dsw-alias-label-tertiary)}
 .kb-statusbar .sp{flex:1}
 .kb-main-col{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
@@ -2748,11 +2751,12 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
         };
       }, [query, activeId, notify]);
 
-      const createDoc = async (path) => {
+      const createDoc = async (path, options = {}) => {
         await postJson('/api/kb/file/create', { lib: activeId, path, content: `# ${baseName(path).replace(/\.[^.]+$/, '')}\n\n` });
         setDialog(null);
         await loadTree(activeId, parentDir(path));
         await openFile(path);
+        if (options.edit) setMode('edit');
         notify('已创建');
       };
 
@@ -2804,7 +2808,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
             }
             await postJson('/api/kb/upload', {
               lib: activeId,
-              dir: folder || 'inbox',
+              dir: folder || '',
               name: file.name,
               data: btoa(binary),
             });
@@ -2879,7 +2883,21 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
             step.key === stage ? { ...step, state: 'err' } : step.state === 'wait' ? { ...step, state: 'skip' } : step,
           );
           setSync({ tone: 'err', label: '同步失败', steps, error: message, at: Date.now() });
-          pushToast({ kind: 'error', title: '同步失败', desc: message });
+          pushToast({
+            kind: 'error',
+            title: '同步失败',
+            desc: message,
+            actions: [
+              { label: '重试', onClick: syncNow },
+              {
+                label: '复制错误',
+                onClick: () => {
+                  navigator.clipboard?.writeText(`kb sync failed: ${message}`);
+                  pushToast({ kind: 'ok', title: '已复制错误信息', desc: message });
+                },
+              },
+            ],
+          });
           await loadLibraries();
           loadGit(activeId);
         } finally {
@@ -2927,14 +2945,14 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
         });
       };
 
-      const askNewDoc = (dir) =>
+      const askNewDoc = (dir, options = {}) =>
         setDialog({
           type: 'prompt',
           title: '新建文档',
           label: '相对路径',
-          initial: joinPath(dir || 'inbox', '新文档.md'),
+          initial: joinPath(dir || '', '新文档.md'),
           confirmText: '创建',
-          onSubmit: createDoc,
+          onSubmit: (value) => createDoc(value, { edit: true, ...options }),
         });
 
       const askNewFolder = (dir) =>
@@ -2942,7 +2960,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
           type: 'prompt',
           title: '新建文件夹',
           label: '相对路径',
-          initial: joinPath(dir || 'inbox', '新文件夹'),
+          initial: joinPath(dir || '', '新文件夹'),
           confirmText: '创建',
           onSubmit: createFolder,
         });
@@ -3133,6 +3151,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
           { className: 'kb-pop-sub' },
           status?.remote ? `${status.branch ?? 'main'} · ${sync?.at ? ago(sync.at) : '还没同步过'}` : '这个库还没有配置云端仓库',
         ),
+        sync?.steps?.length ? null : h('div', { className: 'kb-pop-sub' }, '点下面的按钮，走一次「提交 → 拉取 → 合并 → 推送」。'),
         ...(sync?.steps ?? []).map((step) =>
           h(
             'div',
@@ -3337,7 +3356,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
                   '这里还没有内容',
                   '这是一个普通文件夹：你建什么，它就是什么。插件不会预置 inbox / notes 之类的目录。',
                   [
-                    h('button', { className: 'kb-btn primary', type: 'button', onClick: () => askNewDoc('') }, '写第一篇笔记'),
+                    h('button', { className: 'kb-btn primary', type: 'button', onClick: () => askNewDoc('', { edit: true }) }, '写第一篇笔记'),
                     h('button', { className: 'kb-btn', type: 'button', onClick: () => fileInput.current?.click() }, '上传文件'),
                     h('button', { className: 'kb-btn', type: 'button', onClick: () => askNewFolder('') }, '新建文件夹'),
                   ],
@@ -3417,7 +3436,17 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
         h('span', null, status?.repo ? (status.dirty ? `${status.dirty} 项未提交` : '已全部提交') : '没有 Git 仓库'),
         status?.branch ? h('span', null, status.branch) : null,
         h('span', { className: 'sp' }),
-        h('span', null, `上次同步 ${sync?.at ? ago(sync.at) : '—'}`),
+        h(
+          'button',
+          {
+            className: 'kb-linkbtn',
+            type: 'button',
+            disabled: !active,
+            title: '查看同步详情',
+            onClick: () => setPopOpen(true),
+          },
+          `上次同步 ${sync?.at ? ago(sync.at) : '—'}`,
+        ),
       );
 
       return h(
