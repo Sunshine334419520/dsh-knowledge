@@ -106,7 +106,7 @@ await test('resolveLibraryTarget：父目录 + 仓库名', () => {
 });
 
 /* ---------- 2. 空远端 ---------- */
-await test('空远端：建库 + 首推 main + 种子目录 + .gitignore', async (dir) => {
+await test('空远端：建库 + 首推 main + 不预置目录 + .gitignore', async (dir) => {
   const remote = bare(dir);
   const parent = path.join(dir, 'notes');
   const result = await store.createLibrary({
@@ -119,8 +119,9 @@ await test('空远端：建库 + 首推 main + 种子目录 + .gitignore', async
   assert.equal(result.cloned, false);
   assert.ok(fs.existsSync(path.join(root, '.kb', 'config.json')));
   for (const seed of store.SEED_DIRS) {
-    assert.ok(fs.existsSync(path.join(root, seed, '.gitkeep')), `${seed}/.gitkeep 缺失`);
+    assert.ok(!fs.existsSync(path.join(root, seed)), `${seed} 不该被预置`);
   }
+  assert.deepEqual(result.seeded, []);
   const ignore = fs.readFileSync(path.join(root, '.gitignore'), 'utf8');
   assert.match(ignore, /^\.kb\/$/m);
   assert.doesNotMatch(ignore, /\.kb\/trash\//);
@@ -140,7 +141,7 @@ await test('空远端：建库 + 首推 main + 种子目录 + .gitignore', async
 });
 
 /* ---------- 3. 有内容的远端 ---------- */
-await test('非空远端：clone 落地 + 补种子 + 提交 .gitignore', async (dir) => {
+await test('非空远端：clone 落地 + 原样保留远端结构 + 提交 .gitignore', async (dir) => {
   const remote = bare(dir);
   const seed = seedRepo(dir, { 'README.md': '# 远端库\n', 'notes/a.md': 'hello\n' });
   await pushSeed(seed, remote);
@@ -150,14 +151,15 @@ await test('非空远端：clone 落地 + 补种子 + 提交 .gitignore', async 
   const root = result.library.root;
   assert.equal(result.cloned, true);
   assert.equal(fs.readFileSync(path.join(root, 'notes', 'a.md'), 'utf8'), 'hello\n');
-  assert.ok(fs.existsSync(path.join(root, 'inbox', '.gitkeep')));
+  assert.ok(!fs.existsSync(path.join(root, 'inbox')), '不该给远端库补目录');
   assert.match(fs.readFileSync(path.join(root, '.gitignore'), 'utf8'), /^\.kb\/$/m);
   assert.equal(result.bootstrap?.ok, true, JSON.stringify(result.bootstrap));
   const tracked = gitCmd(root, 'ls-files').split('\n');
   assert.ok(!tracked.some((line) => line.startsWith('.kb/')), '.kb 不该被跟踪');
-  // 本地补的种子已经推上远端
+  // 远端原有的文件还在，我们没有往里塞目录
   const remoteFiles = gitCmd(dir, '--git-dir', remote, 'ls-tree', '-r', '--name-only', 'main').split('\n');
-  assert.ok(remoteFiles.includes('inbox/.gitkeep'));
+  assert.ok(remoteFiles.includes('notes/a.md'));
+  assert.ok(!remoteFiles.some((line) => line.startsWith('inbox/')));
   assert.ok(remoteFiles.includes('.gitignore'));
 });
 
@@ -188,7 +190,7 @@ await test('非空目录默认拒绝，显式 adopt 才接管且不塞种子', a
 });
 
 /* ---------- 6. 接管已有知识库目录 ---------- */
-await test('已有 .kb 标记的目录：接管并补齐缺的种子', async (dir) => {
+await test('已有 .kb 标记的目录：接管但不改用户结构', async (dir) => {
   const root = path.join(dir, 'old-kb');
   fs.mkdirSync(path.join(root, '.kb'), { recursive: true });
   fs.writeFileSync(path.join(root, '.kb', 'config.json'), '{"id":"kb-old","name":"旧库","remote":"","createdAt":"2026-01-01T00:00:00.000Z"}\n');
@@ -197,7 +199,7 @@ await test('已有 .kb 标记的目录：接管并补齐缺的种子', async (di
   fs.writeFileSync(path.join(root, 'notes', 'a.md'), 'x\n');
   const result = await store.createLibrary({ name: '旧库', parent: dir, folder: 'old-kb' });
   assert.equal(result.adopted, true);
-  assert.ok(result.seeded.includes('inbox'));
+  assert.deepEqual(result.seeded, []);
   assert.ok(fs.existsSync(path.join(root, 'notes', 'a.md')));
 });
 
@@ -212,6 +214,7 @@ await test('gitSync：已是最新 / 提交几项 / 目录创建也自动提交'
   assert.equal(idle.unchanged, true, '没有改动时应报告 unchanged');
   assert.equal(idle.committedCount, 0);
 
+  fs.mkdirSync(path.join(root, 'notes'), { recursive: true });
   fs.writeFileSync(path.join(root, 'notes', 'a.md'), '# a\n');
   const changed = await store.gitSync(root);
   assert.equal(changed.ok, true, JSON.stringify(changed));

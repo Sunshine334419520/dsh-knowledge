@@ -87,7 +87,7 @@ await test('POST /api/kb/libraries：父目录 + 远端推导目录名，并首�
   assert.equal(payload.ok, true);
   assert.equal(payload.library.root, path.join(parent, 'remote'));
   assert.equal(payload.bootstrap.ok, true, JSON.stringify(payload.bootstrap));
-  assert.equal(payload.seeded.length, 5);
+  assert.deepEqual(payload.seeded, [], '新库不预置目录');
   assert.equal(payload.library.git.needsPush, false);
   createdLib = payload.library;
   const { payload: git } = await call('GET', `/api/kb/git?lib=${encodeURIComponent(payload.library.id)}`);
@@ -185,15 +185,14 @@ await test('错误映射：未知路由 404 / 非法远端 400 / 非空目录 40
   assert.equal(conflict.payload.code, 'E_DIR_NOT_EMPTY');
 });
 
-await test('GET /api/kb/tree：种子目录都带 .gitkeep', async () => {
+await test('GET /api/kb/tree：新库是空的，不预置目录', async () => {
   assert.ok(createdLib, '前面的建库用例没有成功');
   const { status, payload } = await call('GET', `/api/kb/tree?lib=${encodeURIComponent(createdLib.id)}&path=`);
   assert.equal(status, 200, JSON.stringify(payload));
   const dirs = payload.entries.filter((entry) => entry.type === 'dir').map((entry) => entry.name);
+  assert.deepEqual(dirs, [], `不该有目录：${dirs.join(', ')}`);
   for (const name of ['inbox', 'notes', 'projects', 'assets', 'templates']) {
-    assert.equal(dirs.includes(name), true, `缺 ${name}`);
-    // 文件树本身会跳过点文件，所以直接看磁盘
-    assert.equal(fs.existsSync(path.join(createdLib.root, name, '.gitkeep')), true, `${name}/.gitkeep 不在`);
+    assert.equal(fs.existsSync(path.join(createdLib.root, name)), false, `${name} 不该存在`);
   }
 });
 

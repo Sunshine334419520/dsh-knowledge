@@ -74,6 +74,9 @@ window.__ModuleLoader__.load({
       download: ['M12 4v11', 'M8 11l4 4 4-4', 'M5 20h14'],
       wrap: ['M4 7h16', 'M4 12h11a3 3 0 0 1 0 6H9', 'M11 15l-2 3 2 3'],
       external: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v6H4V6h6'],
+      alert: ['M12 4l9 16H3z', 'M12 10v4', 'M12 17v.5'],
+      info: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 11v5', 'M12 8v.5'],
+      menu: ['M4 7h16', 'M4 12h16', 'M4 17h16'],
     };
 
     function Icon({ name, size = 16, className }) {
@@ -1637,6 +1640,62 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
 .kb-tree-row .kb-caret{width:14px;flex:none;color:var(--dsw-alias-label-tertiary)}
 .kb-tree-row:hover{background:var(--dsw-alias-bg-layer-2)}
 .kb-tree-row .kb-name{font-size:12.5px}
+/* ---------- 新版外壳：顶栏 / 树 / 标签页 / 底栏 ---------- */
+.kb-shell{display:flex;flex-direction:column;height:100%;min-height:0;position:relative;background:var(--dsw-alias-bg-layer-1)}
+.kb-topbar{flex:none;display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-bottom:1px solid var(--dsw-alias-border-l1);position:relative}
+.kb-brand{display:flex;align-items:center;gap:6px;border:0;background:none;padding:3px 6px;margin-left:-6px;border-radius:6px;cursor:pointer;color:var(--dsw-alias-label-primary);font-size:var(--dsw-font-s-14-font-size,14px);font-weight:600;max-width:240px}
+.kb-brand:hover{background:var(--dsw-alias-bg-layer-2)}
+.kb-brand .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kb-capsule{flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);font-size:var(--dsw-font-xxs-12-font-size,12px);color:var(--dsw-alias-label-secondary);cursor:pointer;white-space:nowrap;max-width:340px}
+.kb-capsule:hover{border-color:var(--dsw-alias-border-l2)}
+.kb-capsule.err{border-color:var(--dsw-alias-state-error-primary);color:var(--dsw-alias-state-error-primary)}
+.kb-capsule .txt{overflow:hidden;text-overflow:ellipsis}
+.kb-dot{width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-success-primary);flex:none}
+.kb-dot.warn{background:var(--dsw-alias-state-warning-primary)}
+.kb-dot.err{background:var(--dsw-alias-state-error-primary)}
+.kb-searchbar{flex:1;display:flex;justify-content:center;min-width:0}
+.kb-search{display:flex;align-items:center;gap:8px;width:min(440px,100%);height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2)}
+.kb-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--dsw-alias-label-primary);font-size:var(--dsw-font-xs-13-font-size,13px)}
+.kb-kbd{font-size:var(--dsw-font-xxxs-11-font-size,11px);border:1px solid var(--dsw-alias-border-l2);border-radius:4px;padding:0 4px;color:var(--dsw-alias-label-tertiary)}
+.kb-pop{position:absolute;top:46px;left:0;z-index:70;width:330px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.18);padding:12px}
+.kb-pop-head{display:flex;align-items:center;gap:6px;font-size:var(--dsw-font-xs-13-font-size,13px);font-weight:600;color:var(--dsw-alias-label-primary)}
+.kb-pop-sub{font-size:var(--dsw-font-xxs-12-font-size,12px);color:var(--dsw-alias-label-tertiary);margin:2px 0 8px}
+.kb-step{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:var(--dsw-font-xs-13-font-size,13px);color:var(--dsw-alias-label-primary)}
+.kb-step.skip{color:var(--dsw-alias-label-tertiary)}
+.kb-step .ms{margin-left:auto;font-size:var(--dsw-font-xxs-12-font-size,11px);color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}
+.kb-step-ico{width:16px;display:flex;justify-content:center;flex:none}
+.kb-pop-err{margin:8px 0 0;padding:8px 10px;border-radius:7px;font-size:var(--dsw-font-xxs-12-font-size,12px);line-height:1.65;color:var(--dsw-alias-state-error-primary);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 9%,transparent)}
+.kb-pop-actions{display:flex;align-items:center;gap:10px;margin-top:10px}
+.kb-tabsbar{flex:none;display:flex;align-items:center;gap:2px;height:36px;padding:0 10px;border-bottom:1px solid var(--dsw-alias-border-l1);overflow-x:auto;overflow-y:hidden}
+.kb-tab2{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px 6px 0 0;font-size:var(--dsw-font-xs-13-font-size,13px);color:var(--dsw-alias-label-secondary);cursor:pointer;white-space:nowrap;max-width:230px;border:1px solid transparent;border-bottom:0;margin-bottom:-1px;flex:none}
+.kb-tab2:hover{background:var(--dsw-alias-bg-layer-2)}
+.kb-tab2.active{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l1);font-weight:500}
+.kb-tab2 .nm{overflow:hidden;text-overflow:ellipsis}
+.kb-tab2 .dirty{width:5px;height:5px;border-radius:50%;background:var(--dsw-alias-state-warning-primary);flex:none}
+.kb-tab2 .x{opacity:0;border-radius:3px;padding:0 2px;line-height:1}
+.kb-tab2:hover .x,.kb-tab2.active .x{opacity:.6}
+.kb-tab2 .x:hover{opacity:1;background:var(--dsw-alias-bg-layer-2)}
+.kb-statusbar{flex:none;display:flex;align-items:center;gap:14px;height:30px;padding:0 12px;border-top:1px solid var(--dsw-alias-border-l1);font-size:var(--dsw-font-xxxs-11-font-size,11px);color:var(--dsw-alias-label-tertiary)}
+.kb-statusbar .sp{flex:1}
+.kb-main-col{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.kb-drawer-mask{position:absolute;inset:0;z-index:65;background:rgba(0,0,0,.28)}
+.kb-drawer{position:absolute;top:0;bottom:0;left:0;width:82%;max-width:320px;background:var(--dsw-alias-bg-layer-1);border-right:1px solid var(--dsw-alias-border-l2);display:flex;flex-direction:column;box-shadow:0 0 24px rgba(0,0,0,.18)}
+.kb-tree-pane{flex:none;display:flex;flex-direction:column;min-height:0;width:300px;border-right:1px solid var(--dsw-alias-border-l1)}
+.kb-tree-head{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;font-size:var(--dsw-font-xxs-12-font-size,12px);color:var(--dsw-alias-label-tertiary)}
+.kb-doc-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:40px 24px}
+.kb-doc-empty .mark{width:54px;height:54px;border-radius:50%;border:1px solid var(--dsw-alias-border-l2);display:flex;align-items:center;justify-content:center;color:var(--dsw-alias-label-tertiary);margin-bottom:4px}
+.kb-doc-empty h3{margin:0;font-size:var(--dsw-font-l-20-font-size,20px);font-weight:600;color:var(--dsw-alias-label-primary)}
+.kb-doc-empty p{margin:0;font-size:var(--dsw-font-xs-13-font-size,13px);line-height:1.8;color:var(--dsw-alias-label-tertiary);max-width:420px}
+.kb-doc-empty .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.kb-toast2{position:absolute;right:16px;bottom:44px;z-index:80;width:340px;display:flex;gap:9px;align-items:flex-start;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:10px 12px}
+.kb-toast2 .i{flex:none;margin-top:1px}
+.kb-toast2 .b{flex:1;min-width:0}
+.kb-toast2 .t{font-size:var(--dsw-font-xs-13-font-size,13px);font-weight:600;color:var(--dsw-alias-label-primary)}
+.kb-toast2 .d{font-size:var(--dsw-font-xxs-12-font-size,12px);line-height:1.6;color:var(--dsw-alias-label-tertiary);margin-top:2px;word-break:break-word}
+.kb-toast2 .a{display:flex;gap:14px;margin-top:6px}
+.kb-toast2 .a button{border:0;background:none;padding:0;cursor:pointer;color:var(--dsw-alias-brand-primary);font-size:var(--dsw-font-xxs-12-font-size,12px)}
+.kb-toast2 .x{border:0;background:none;cursor:pointer;color:var(--dsw-alias-label-tertiary);padding:0 2px}
+
 `;
 
     function injectStyles() {
@@ -1653,6 +1712,37 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
     function Toast({ notice }) {
       if (!notice) return null;
       return h('div', { className: cx('kb-toast', notice.kind === 'error' && 'err', notice.kind === 'ok' && 'ok') }, notice.text);
+    }
+
+    // 富 toast：标题 + 说明 + 一两个动作，用于耗时操作的结果反馈。
+    function RichToast({ toast, onClose }) {
+      if (!toast) return null;
+      const tone = toast.kind === 'error' ? 'err' : toast.kind === 'ok' ? 'ok' : 'info';
+      return h(
+        'div',
+        { className: 'kb-toast2', role: 'status' },
+        h(
+          'span',
+          { className: 'i' },
+          h(Icon, { name: tone === 'err' ? 'alert' : tone === 'ok' ? 'check' : 'info', size: 16 }),
+        ),
+        h(
+          'div',
+          { className: 'b' },
+          h('div', { className: 't' }, toast.title || ''),
+          toast.desc ? h('div', { className: 'd' }, toast.desc) : null,
+          toast.actions?.length
+            ? h(
+                'div',
+                { className: 'a' },
+                toast.actions.map((action, index) =>
+                  h('button', { key: index, type: 'button', onClick: action.onClick }, action.label),
+                ),
+              )
+            : null,
+        ),
+        h('button', { className: 'x', type: 'button', 'aria-label': '关闭', onClick: onClose }, h(Icon, { name: 'close', size: 12 })),
+      );
     }
 
     function Modal({ title, children, onClose }) {
@@ -2407,8 +2497,17 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
       const [searching, setSearching] = useState(false);
       const [booting, setBooting] = useState(true);
       const [busyKey, setBusyKey] = useState(null);
+      const [tabs, setTabs] = useState([]);
+      const [sync, setSync] = useState(null);
+      const [popOpen, setPopOpen] = useState(false);
+      const [narrow, setNarrow] = useState(false);
+      const [drawer, setDrawer] = useState(false);
+      const [rich, setRich] = useState(null);
       const fileInput = useRef(null);
       const toastTimer = useRef(null);
+      const richTimer = useRef(null);
+      const shellRef = useRef(null);
+      const searchRef = useRef(null);
 
       const active = useMemo(() => libraries.find((row) => row.id === activeId) ?? null, [libraries, activeId]);
       const dirty = opened && opened.binary === false && draft !== opened.content;
@@ -2420,6 +2519,46 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
       }, []);
 
       useEffect(() => () => toastTimer.current && clearTimeout(toastTimer.current), []);
+
+      const pushToast = useCallback((toast) => {
+        setRich(toast);
+        if (richTimer.current) clearTimeout(richTimer.current);
+        richTimer.current = setTimeout(() => setRich(null), toast.kind === 'error' ? 9000 : 5000);
+      }, []);
+
+      useEffect(() => () => richTimer.current && clearTimeout(richTimer.current), []);
+
+      const ago = (ts) => {
+        if (!ts) return '—';
+        const seconds = Math.max(1, Math.round((Date.now() - ts) / 1000));
+        if (seconds < 60) return `${seconds} 秒前`;
+        if (seconds < 3600) return `${Math.round(seconds / 60)} 分钟前`;
+        if (seconds < 86400) return `${Math.round(seconds / 3600)} 小时前`;
+        return `${Math.round(seconds / 86400)} 天前`;
+      };
+
+      // 容器太窄时（右栏）把树收进抽屉，正文占满。
+      useEffect(() => {
+        const el = shellRef.current;
+        if (!el || typeof ResizeObserver === 'undefined') return undefined;
+        const ro = new ResizeObserver((entries) => {
+          const width = entries[0]?.contentRect?.width ?? 0;
+          setNarrow(width > 0 && width < 720);
+        });
+        ro.observe(el);
+        return () => ro.disconnect();
+      }, [booting]);
+
+      useEffect(() => {
+        const onKey = (event) => {
+          if ((event.metaKey || event.ctrlKey) && String(event.key).toLowerCase() === 'k') {
+            event.preventDefault();
+            searchRef.current?.focus();
+          }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+      }, []);
 
       const loadLibraries = useCallback(async () => {
         try {
@@ -2510,11 +2649,47 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
           setDraft(payload.content ?? '');
           setMode(payload.binary ? 'meta' : 'preview');
           setFolder(parentDir(payload.path));
+          setTabs((current) => {
+            const next = current.filter((row) => row.path !== payload.path);
+            next.push({ path: payload.path });
+            return next.slice(-8);
+          });
+          setDrawer(false);
         } catch (cause) {
           notify(errorText(cause), 'error');
         } finally {
           setBusy(false);
         }
+      };
+
+      const closeTab = (path) => {
+        setTabs((current) => {
+          const index = current.findIndex((row) => row.path === path);
+          const next = current.filter((row) => row.path !== path);
+          if (opened?.path === path) {
+            const fallback = next[Math.max(0, index - 1)] ?? next[0] ?? null;
+            if (fallback) openFile(fallback.path);
+            else setOpened(null);
+          }
+          return next;
+        });
+      };
+
+      const switchLibrary = async (id) => {
+        if (!id || id === activeId) return;
+        setActiveId(id);
+        setOpened(null);
+        setTabs([]);
+        setHits(null);
+        setSync(null);
+        setPopOpen(false);
+        try {
+          await postJson('/api/kb/libraries/active', { id });
+        } catch {
+          /* 忽略：只是记住上次选择 */
+        }
+        loadTree(id, '');
+        loadGit(id);
       };
 
       const save = useCallback(async () => {
@@ -2661,48 +2836,81 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
         }
       };
 
-      const syncNow = () =>
-        runBusy('sync', 900, async () => {
-          try {
-            const payload = await postJson('/api/kb/git', { lib: activeId, action: 'sync' });
-            if (payload.ok === false) {
-              const stage = { probe: '连接远端', fetch: '拉取', merge: '合并', diverge: '合并', push: '推送' }[payload.stage] ?? '同步';
-              notify(`${stage}失败：${payload.message ?? payload.code}`, 'error');
-            } else {
-              const count = payload.committedCount ?? 0;
-              if (payload.merged && count) notify(`已同步 · 合并了远端更新，并提交 ${count} 项改动`, 'ok');
-              else if (payload.merged) notify('已同步 · 已拉取远端更新', 'ok');
-              else if (count) notify(`已同步 · 已提交 ${count} 项改动`, 'ok');
-              else notify('已是最新', 'ok');
-            }
-            await loadLibraries();
-            loadGit(activeId);
-          } catch (cause) {
-            notify(errorText(cause), 'error');
-          }
-        });
+      const SYNC_STEPS = [
+        { key: 'commit', label: '提交本地改动' },
+        { key: 'probe', label: '连接远端' },
+        { key: 'fetch', label: '拉取更新' },
+        { key: 'merge', label: '合并远端改动' },
+        { key: 'push', label: '推送到云端' },
+      ];
+
+      const syncNow = async () => {
+        if (!active || !status?.remote || busyKey === 'sync') return;
+        const pending = SYNC_STEPS.map((step) => ({ ...step, state: 'wait', ms: null }));
+        setPopOpen(true);
+        setSync({ tone: 'busy', label: '正在同步…', steps: pending, at: Date.now() });
+        setBusyKey('sync');
+        const started = Date.now();
+        try {
+          const payload = await postJson('/api/kb/git', { lib: activeId, action: 'sync' });
+          const timings = payload.timings ?? {};
+          const merged = Boolean(payload.merged);
+          const steps = pending.map((step) => {
+            if (step.key === 'merge' && !merged) return { ...step, state: 'skip' };
+            return { ...step, state: 'ok', ms: timings[step.key] ?? null };
+          });
+          const count = payload.committedCount ?? 0;
+          const unchanged = Boolean(payload.unchanged);
+          const label = unchanged ? '已是最新' : '已同步';
+          setSync({ tone: 'ok', label, steps, at: Date.now() });
+          const desc = unchanged
+            ? '本地和云端都没有新改动。'
+            : [count ? `提交 ${count} 项改动` : '', merged ? '合并了远端更新' : '', `已推送 ${payload.branch ?? ''}`]
+                .filter(Boolean)
+                .join('，') + '。';
+          pushToast({ kind: 'ok', title: label, desc });
+          await loadLibraries();
+          loadGit(activeId);
+          loadTree(activeId, '');
+        } catch (cause) {
+          const message = errorText(cause);
+          const stage = cause?.payload?.stage ?? cause?.stage;
+          const steps = pending.map((step) =>
+            step.key === stage ? { ...step, state: 'err' } : step.state === 'wait' ? { ...step, state: 'skip' } : step,
+          );
+          setSync({ tone: 'err', label: '同步失败', steps, error: message, at: Date.now() });
+          pushToast({ kind: 'error', title: '同步失败', desc: message });
+          await loadLibraries();
+          loadGit(activeId);
+        } finally {
+          if (Date.now() - started < 600) await new Promise((resolve) => setTimeout(resolve, 600));
+          setBusyKey(null);
+        }
+      };
 
       const refreshAll = () =>
-        runBusy('refresh', 400, async () => {
+        runBusy('refresh', 300, async () => {
           await loadLibraries();
-          if (activeId) await loadTree(activeId, '');
+          if (activeId) {
+            await loadTree(activeId, '');
+            await loadGit(activeId);
+          }
         });
 
       /** 本地库已建好、云端还没初始化（首推失败或当时没联网）时的补救入口。 */
       const bootstrapRemote = () =>
-        runBusy('bootstrap', 900, async () => {
+        runBusy('bootstrap', 600, async () => {
           try {
             const payload = await postJson('/api/kb/libraries/bootstrap', { lib: activeId });
             if (payload.ok === false) {
-              const stage = { probe: '连接远端', fetch: '拉取', merge: '合并', push: '推送' }[payload.stage] ?? '初始化';
-              notify(`${stage}失败：${payload.message ?? payload.code}`, 'error');
+              pushToast({ kind: 'error', title: '初始化云端失败', desc: payload.message ?? payload.code });
             } else {
-              notify(payload.warning ? `已推到云端。${payload.warning}` : '已推到云端', 'ok');
+              pushToast({ kind: 'ok', title: '已推到云端', desc: payload.warning ?? '' });
             }
             await loadLibraries();
             loadGit(activeId);
           } catch (cause) {
-            notify(errorText(cause), 'error');
+            pushToast({ kind: 'error', title: '初始化云端失败', desc: errorText(cause) });
           }
         });
 
@@ -2863,188 +3071,283 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
         );
       };
 
-      const header = h(
+      const rootEntries = (activeId && tree[`${activeId}:`]) || null;
+      const libraryEmpty = rootEntries ? rootEntries.length === 0 : false;
+      const syncBusy = busyKey === 'sync';
+      const capsTone = sync?.tone === 'err' ? 'err' : syncBusy ? 'busy' : status?.remote ? 'ok' : 'warn';
+      const capsText = syncBusy
+        ? '正在同步…'
+        : sync?.tone === 'err'
+          ? '同步失败'
+          : status?.remote
+            ? `已同步${sync?.at ? ` · ${ago(sync.at)}` : ''}`
+            : '仅本地';
+
+      useEffect(() => {
+        if (!popOpen) return undefined;
+        const onDown = (event) => {
+          const target = event.target;
+          if (target?.closest?.('.kb-pop') || target?.closest?.('.kb-capsule')) return;
+          setPopOpen(false);
+        };
+        window.addEventListener('mousedown', onDown);
+        return () => window.removeEventListener('mousedown', onDown);
+      }, [popOpen]);
+
+      const libraryMenu = (event) =>
+        openMenuAt(event, [
+          ...libraries.map((row) => ({
+            label: row.name,
+            icon: row.id === activeId ? 'check' : 'library',
+            onClick: () => switchLibrary(row.id),
+          })),
+          '-',
+          { label: '新建知识库…', icon: 'plus', onClick: newLibrary },
+        ]);
+
+      const newMenu = (event) =>
+        openMenuAt(event, [
+          { label: '新建笔记', icon: 'file-plus', onClick: () => askNewDoc(folder || '') },
+          { label: '新建文件夹', icon: 'folder-plus', onClick: () => askNewFolder(folder || '') },
+          { label: '上传文件', icon: 'upload', onClick: () => fileInput.current?.click() },
+          '-',
+          { label: '新建知识库…', icon: 'plus', onClick: newLibrary },
+        ]);
+
+      const moreMenu = (event) =>
+        openMenuAt(event, [
+          { label: '刷新目录与 Git 状态', icon: 'refresh', onClick: refreshAll },
+          active?.git?.needsPush
+            ? { label: '初始化云端（补推）', icon: 'sync', onClick: bootstrapRemote }
+            : { label: '复制库路径', icon: 'copy', onClick: () => copyReference('') },
+          '-',
+          { label: '删除知识库…', icon: 'trash', danger: true, disabled: !active, onClick: () => setDialog({ type: 'remove' }) },
+        ]);
+
+      const popover = h(
         'div',
-        { className: 'kb-head' },
-        h('span', { className: 'kb-title' }, '知识库'),
-        libraries.length
-          ? h(
-              'select',
-              {
-                className: 'kb-select',
-                value: activeId ?? '',
-                onChange: async (event) => {
-                  const id = event.target.value;
-                  setActiveId(id);
-                  try {
-                    await postJson('/api/kb/libraries/active', { id });
-                  } catch {
-                    /* 忽略：只是记住上次选择 */
-                  }
-                },
-              },
-              libraries.map((row) => h('option', { key: row.id, value: row.id }, row.name)),
-            )
-          : null,
-        active ? h('span', { className: 'kb-sub', title: active.root }, active.root) : null,
-        status?.repo
-          ? h('span', { className: cx('kb-chip', status.dirty ? 'warn' : 'ok') }, status.dirty ? `${status.dirty} 项变更` : '已提交')
-          : null,
-        status?.repo && status.branch ? h('span', { className: 'kb-chip' }, status.branch) : null,
-        active?.git?.needsPush
-          ? h(
-              'button',
-              {
-                className: 'kb-chip warn',
-                type: 'button',
-                title: '本地提交还没推到云端，点一下初始化远端',
-                disabled: busyKey === 'bootstrap',
-                onClick: bootstrapRemote,
-              },
-              busyKey === 'bootstrap' ? '推送中…' : '云端未初始化',
-            )
-          : null,
-        h('span', { className: 'kb-spacer' }),
+        { className: 'kb-pop' },
+        h('div', { className: 'kb-pop-head' }, h(Icon, { name: 'sync', size: 14 }), '云端同步'),
         h(
           'div',
-          { className: 'kb-actions' },
-          h(IconButton, { icon: 'plus', label: '新建知识库', tone: 'green', onClick: newLibrary }),
-          h(IconButton, {
-            icon: 'refresh',
-            label: '刷新目录与 Git 状态',
-            tone: 'blue',
-            busy: busyKey === 'refresh',
-            onClick: refreshAll,
-          }),
-          status?.remote
-            ? h(IconButton, {
-                icon: 'sync',
-                label: '与远端同步（提交 → 拉取合并 → 推送）',
-                tone: 'teal',
-                busy: busyKey === 'sync',
-                disabled: !active || !status?.repo,
-                onClick: syncNow,
-              })
-            : null,
-          h('span', { className: 'kb-divider' }),
-          h(IconButton, {
-            icon: 'trash',
-            label: active ? `删除知识库「${active.name}」` : '删除知识库',
-            danger: true,
-            disabled: !active,
-            onClick: () => setDialog({ type: 'remove' }),
-          }),
+          { className: 'kb-pop-sub' },
+          status?.remote ? `${status.branch ?? 'main'} · ${sync?.at ? ago(sync.at) : '还没同步过'}` : '这个库还没有配置云端仓库',
+        ),
+        ...(sync?.steps ?? []).map((step) =>
+          h(
+            'div',
+            { key: step.key, className: cx('kb-step', step.state === 'skip' && 'skip') },
+            h(
+              'span',
+              { className: 'kb-step-ico' },
+              step.state === 'ok'
+                ? h(Icon, { name: 'check', size: 14 })
+                : step.state === 'err'
+                  ? h(Icon, { name: 'alert', size: 14 })
+                  : step.state === 'wait'
+                    ? h('span', { className: 'kb-spinner-sm' })
+                    : h(Icon, { name: 'chevron', size: 12 }),
+            ),
+            h('span', null, step.label),
+            step.ms !== null && step.ms !== undefined ? h('span', { className: 'ms' }, `${step.ms} ms`) : null,
+          ),
+        ),
+        sync?.error ? h('div', { className: 'kb-pop-err' }, sync.error) : null,
+        h(
+          'div',
+          { className: 'kb-pop-actions' },
+          h(
+            'button',
+            { className: 'kb-btn primary', type: 'button', disabled: syncBusy || !status?.remote, onClick: syncNow },
+            syncBusy ? '同步中…' : '立即同步',
+          ),
+          h(
+            'span',
+            { className: 'kb-hint' },
+            sync?.tone === 'err' ? '本地改动没有丢' : status?.remote ? '提交 → 拉取 → 合并 → 推送' : '',
+          ),
         ),
       );
 
-      const side = h(
+      const header = h(
         'div',
-        { className: 'kb-side' },
+        { className: 'kb-topbar' },
+        narrow ? h(IconButton, { icon: 'menu', label: '显示文件树', onClick: () => setDrawer(true) }) : null,
         h(
-          'div',
-          { className: 'kb-search' },
-          h('input', {
-            className: 'kb-input',
-            placeholder: '搜索文件名或正文…',
-            value: query,
-            onChange: (event) => setQuery(event.target.value),
-          }),
+          'button',
+          { className: 'kb-brand', type: 'button', onClick: libraryMenu, title: active?.root ?? '切换知识库' },
+          h(Icon, { name: 'library', size: 15 }),
+          h('span', { className: 'nm' }, active?.name ?? (libraries.length ? '选择知识库' : '还没有知识库')),
+          h(Icon, { name: 'chevron', size: 12 }),
         ),
-        hits
+        active
           ? h(
-              'div',
-              { className: 'kb-hits' },
-              hits.length === 0
-                ? h('div', { className: 'kb-hit' }, searching ? '搜索中…' : '没有匹配。')
-                : hits.map((hit) =>
-                    h(
-                      'div',
-                      { key: hit.path, className: 'kb-hit', onClick: () => openFile(hit.path) },
-                      h('div', { className: 'kb-hit-name' }, `${hit.title}  `, h('span', { className: 'kb-chip' }, hit.path)),
-                      hit.snippet ? h('div', { className: 'kb-hit-snippet' }, hit.snippet) : null,
-                    ),
-                  ),
+              'button',
+              {
+                className: cx('kb-capsule', capsTone === 'err' && 'err'),
+                type: 'button',
+                onClick: () => setPopOpen((open) => !open),
+                title: '云端同步状态',
+              },
+              h('span', { className: cx('kb-dot', capsTone === 'warn' && 'warn', capsTone === 'err' && 'err') }),
+              h('span', { className: 'txt' }, capsText),
             )
           : null,
         h(
           'div',
-          { className: 'kb-side-tools kb-toolbar' },
-          h(IconButton, { icon: 'file-plus', label: '新建文档', tone: 'green', disabled: !active, onClick: () => askNewDoc(folder || 'inbox') }),
-          h(IconButton, { icon: 'folder-plus', label: '新建文件夹', tone: 'amber', disabled: !active, onClick: () => askNewFolder(folder || 'inbox') }),
-          h(IconButton, { icon: 'upload', label: '上传文件', tone: 'blue', disabled: !active || busy, onClick: () => fileInput.current?.click() }),
-          h('span', { className: 'kb-spacer' }),
-          h(IconButton, {
-            icon: 'refresh',
-            label: '刷新当前目录',
-            tone: 'blue',
-            disabled: !active,
-            onClick: () => loadTree(activeId, folder || ''),
-          }),
-          h('input', {
-            ref: fileInput,
-            type: 'file',
-            multiple: true,
-            style: { display: 'none' },
-            onChange: (event) => upload(event.target.files),
-          }),
+          { className: 'kb-searchbar' },
+          h(
+            'div',
+            { className: 'kb-search' },
+            h(Icon, { name: 'search', size: 14 }),
+            h('input', {
+              ref: searchRef,
+              placeholder: '搜索文件名或正文…',
+              value: query,
+              onChange: (event) => setQuery(event.target.value),
+            }),
+            h('span', { className: 'kb-kbd' }, '⌘K'),
+          ),
         ),
+        h(
+          'div',
+          { className: 'kb-actions' },
+          h(
+            'button',
+            { className: 'kb-btn primary', type: 'button', disabled: !active, onClick: newMenu },
+            h(Icon, { name: 'plus', size: 14 }),
+            '新建',
+          ),
+          h(IconButton, { icon: 'more', label: '更多操作', onClick: moreMenu }),
+        ),
+        popOpen && active ? popover : null,
+      );
+
+      const renderHits = () =>
+        hits.length === 0
+          ? h('div', { className: 'kb-hit' }, searching ? '搜索中…' : '没有匹配。')
+          : hits.map((hit) =>
+              h(
+                'div',
+                { key: hit.path, className: 'kb-hit', onClick: () => openFile(hit.path) },
+                h('div', { className: 'kb-hit-name' }, `${hit.title}  `, h('span', { className: 'kb-chip' }, hit.path)),
+                hit.snippet ? h('div', { className: 'kb-hit-snippet' }, hit.snippet) : null,
+              ),
+            );
+
+      const side = h(
+        'div',
+        { className: 'kb-tree-pane' },
+        h(
+          'div',
+          { className: 'kb-tree-head' },
+          h('span', null, hits ? '搜索结果' : '目录'),
+          h('span', { className: 'kb-spacer' }),
+          h(IconButton, { icon: 'file-plus', label: '新建笔记', disabled: !active, onClick: () => askNewDoc(folder || '') }),
+          h(IconButton, { icon: 'folder-plus', label: '新建文件夹', disabled: !active, onClick: () => askNewFolder(folder || '') }),
+          h(IconButton, { icon: 'upload', label: '上传文件', disabled: !active || busy, onClick: () => fileInput.current?.click() }),
+        ),
+        h('input', {
+          ref: fileInput,
+          type: 'file',
+          multiple: true,
+          style: { display: 'none' },
+          onChange: (event) => upload(event.target.files),
+        }),
         h(
           'div',
           {
             className: 'kb-tree',
             onContextMenu: (event) =>
               openMenuAt(event, [
-                { label: '新建文档', icon: 'file-plus', onClick: () => askNewDoc(folder || 'inbox') },
-                { label: '新建文件夹', icon: 'folder-plus', onClick: () => askNewFolder(folder || 'inbox') },
-                { label: '上传文件', icon: 'upload', onClick: () => uploadInto(folder || 'inbox') },
+                { label: '新建笔记', icon: 'file-plus', onClick: () => askNewDoc(folder || '') },
+                { label: '新建文件夹', icon: 'folder-plus', onClick: () => askNewFolder(folder || '') },
+                { label: '上传文件', icon: 'upload', onClick: () => uploadInto(folder || '') },
                 '-',
                 { label: '刷新', icon: 'refresh', onClick: () => loadTree(activeId, '') },
               ]),
           },
-          active ? renderTree('', 0) : null,
+          hits ? renderHits() : active ? renderTree('', 0) : null,
         ),
       );
 
-      if (booting) {
-        return h(
-          'div',
-          { className: 'kb-app' },
-          header,
-          h(
-            'div',
-            { className: 'kb-empty' },
-            h('div', { className: 'kb-spinner' }),
-            h('span', null, '正在读取知识库…'),
-          ),
-          h(Toast, { notice }),
-        );
-      }
+      const drawerNode =
+        narrow && drawer
+          ? h(
+              'div',
+              { className: 'kb-drawer-mask', onMouseDown: () => setDrawer(false) },
+              h('div', { className: 'kb-drawer', onMouseDown: (event) => event.stopPropagation() }, side),
+            )
+          : null;
 
-      const content = !active
+      const docEmpty = (icon, title, desc, actions) =>
+        h(
+          'div',
+          { className: 'kb-doc-empty' },
+          h('span', { className: 'mark' }, h(Icon, { name: icon, size: 22 })),
+          h('h3', null, title),
+          h('p', null, desc),
+          actions?.length ? h('div', { className: 'row' }, ...actions) : null,
+        );
+
+      const tabsBar = tabs.length
         ? h(
             'div',
-            { className: 'kb-empty' },
-            h('b', null, '先建一个知识库'),
-            h('span', null, '选一个本地目录，插件会为它铺好 inbox / notes / projects / assets / templates，并用 Git 记版本。'),
-            h('button', { className: 'kb-btn primary', onClick: newLibrary, type: 'button' }, '新建知识库'),
+            { className: 'kb-tabsbar' },
+            tabs.map((tab) =>
+              h(
+                'div',
+                {
+                  key: tab.path,
+                  className: cx('kb-tab2', opened?.path === tab.path && 'active'),
+                  onClick: () => openFile(tab.path),
+                  title: tab.path,
+                },
+                h('span', { className: 'nm' }, baseName(tab.path)),
+                opened?.path === tab.path && dirty ? h('span', { className: 'dirty' }) : null,
+                h(
+                  'span',
+                  {
+                    className: 'x',
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      closeTab(tab.path);
+                    },
+                  },
+                  h(Icon, { name: 'close', size: 11 }),
+                ),
+              ),
+            ),
+          )
+        : null;
+
+      const content = !active
+        ? docEmpty(
+            'library',
+            '先建一个知识库',
+            '选一个本地文件夹，插件只往里放一个 .kb 身份标记；目录结构完全由你决定，不会预置任何文件夹。',
+            [h('button', { className: 'kb-btn primary', type: 'button', onClick: newLibrary }, '新建知识库')],
           )
         : !opened
-          ? tree[`${activeId}:`]
-            ? h(
-                'div',
-                { className: 'kb-empty' },
-                h('b', null, '选择左侧的文件开始'),
-                h('span', null, '在对话里输入 @kb: 可以引用这里的文档；模型用 kb_read / kb_write 读写。'),
-                status?.repo
-                  ? h('span', null, `Git：${status.branch ?? '未命名分支'}${status.remote ? ` → ${status.remote}` : '（仅本地）'}，${status.dirty ? `${status.dirty} 项未提交` : '工作区干净'}`)
-                  : h('span', null, '这个库没有 Git 仓库。'),
-              )
-            : h(
-                'div',
-                { className: 'kb-empty' },
-                h('div', { className: 'kb-spinner' }),
-                h('span', null, '正在读取目录…'),
-              )
+          ? rootEntries === null
+            ? h('div', { className: 'kb-empty' }, h('div', { className: 'kb-spinner' }), h('span', null, '正在读取目录…'))
+            : libraryEmpty
+              ? docEmpty(
+                  'file-plus',
+                  '这里还没有内容',
+                  '这是一个普通文件夹：你建什么，它就是什么。插件不会预置 inbox / notes 之类的目录。',
+                  [
+                    h('button', { className: 'kb-btn primary', type: 'button', onClick: () => askNewDoc('') }, '写第一篇笔记'),
+                    h('button', { className: 'kb-btn', type: 'button', onClick: () => fileInput.current?.click() }, '上传文件'),
+                    h('button', { className: 'kb-btn', type: 'button', onClick: () => askNewFolder('') }, '新建文件夹'),
+                  ],
+                )
+              : docEmpty(
+                  'folder-open',
+                  '从左侧选一个文件',
+                  '在对话里输入 @kb: 可以引用这里的文档；模型用 kb_read / kb_write 读写。',
+                  status?.repo ? null : null,
+                )
           : h(
               'div',
               { className: 'kb-main' },
@@ -3054,7 +3357,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
                 h(
                   'div',
                   { className: 'kb-file-top' },
-                  h('span', { className: 'kb-file-path', title: opened.path }, opened.path),
+                  h('span', { className: 'kb-file-path', title: opened.path }, baseName(opened.path)),
                   h('span', { className: 'kb-chip' }, formatBytes(opened.size)),
                   opened.binary ? h('span', { className: 'kb-chip warn' }, '二进制') : null,
                   dirty ? h('span', { className: 'kb-chip warn' }, '未保存') : null,
@@ -3083,15 +3386,11 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
                     label: '更多操作（重命名、删除、复制引用）',
                     onClick: (event) => openMenuAt(event, fileMenuItems(opened.path)),
                   }),
-                  h(IconButton, { icon: 'close', label: '关闭', onClick: () => setOpened(null) }),
                 ),
               ),
               h(
                 'div',
-                {
-                  className: 'kb-content',
-                  onContextMenu: (event) => openMenuAt(event, fileMenuItems(opened.path)),
-                },
+                { className: 'kb-content', onContextMenu: (event) => openMenuAt(event, fileMenuItems(opened.path)) },
                 opened.binary
                   ? h(FilePreview, { libId: activeId, path: opened.path, file: opened, onOpenLink: openFile })
                   : mode === 'edit'
@@ -3111,11 +3410,25 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
               ),
             );
 
+      const statusbar = h(
+        'div',
+        { className: 'kb-statusbar' },
+        h('span', null, `${rootEntries ? rootEntries.length : 0} 个条目`),
+        h('span', null, status?.repo ? (status.dirty ? `${status.dirty} 项未提交` : '已全部提交') : '没有 Git 仓库'),
+        status?.branch ? h('span', null, status.branch) : null,
+        h('span', { className: 'sp' }),
+        h('span', null, `上次同步 ${sync?.at ? ago(sync.at) : '—'}`),
+      );
+
       return h(
         'div',
-        { className: 'kb-app', style: { position: 'relative' } },
+        { className: 'kb-app kb-shell', ref: shellRef },
         header,
-        h('div', { className: 'kb-body' }, side, content),
+        booting
+          ? h('div', { className: 'kb-empty' }, h('div', { className: 'kb-spinner' }), h('span', null, '正在读取知识库…'))
+          : h('div', { className: 'kb-body' }, narrow ? null : side, h('div', { className: 'kb-main-col' }, tabsBar, content)),
+        statusbar,
+        drawerNode,
         h(ContextMenu, { menu, onClose: () => setMenu(null) }),
         dialog?.type === 'library'
           ? h(CreateLibraryDialog, {
@@ -3159,6 +3472,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
                 onSubmit: dialog.onSubmit,
               })
             : null,
+        h(RichToast, { toast: rich, onClose: () => setRich(null) }),
         h(Toast, { notice }),
       );
     }
