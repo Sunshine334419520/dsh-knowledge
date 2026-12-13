@@ -1642,6 +1642,16 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
 .kb-tree-row .kb-name{font-size:12.5px}
 /* ---------- 新版外壳：顶栏 / 树 / 标签页 / 底栏 ---------- */
 .kb-shell{display:flex;flex-direction:column;height:100%;min-height:0;position:relative;background:var(--dsw-alias-bg-layer-1)}
+.kb-shell.is-narrow .kb-topbar{padding:0 8px;gap:6px}
+.kb-shell.is-narrow .kb-brand{max-width:132px;margin-left:0;padding:3px 2px}
+.kb-shell.is-narrow .kb-capsule{max-width:150px;padding:0 8px}
+.kb-shell.is-narrow .kb-actions .kb-btn.primary{padding:0 9px}
+.kb-shell.is-narrow .kb-tabsbar{overflow-x:auto}
+.kb-shell.is-narrow .kb-tab2{max-width:42vw}
+.kb-shell.is-narrow .kb-statusbar .st-entries{display:none}
+.kb-shell.is-narrow .kb-statusbar{gap:10px;padding:0 10px}
+.kb-shell.is-narrow .kb-doc-body{padding:20px 16px 56px}
+.kb-shell.is-narrow .kb-richwrap{left:8px;right:8px;width:auto}
 .kb-topbar{flex:none;display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border-bottom:1px solid var(--dsw-alias-border-l1);position:relative}
 .kb-brand{display:flex;align-items:center;gap:6px;border:0;background:none;padding:3px 6px;margin-left:-6px;border-radius:6px;cursor:pointer;color:var(--dsw-alias-label-primary);font-size:var(--dsw-font-s-14-font-size,14px);font-weight:600;max-width:240px}
 .kb-brand:hover{background:var(--dsw-alias-bg-layer-2)}
@@ -3212,22 +3222,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
               h('span', { className: 'txt' }, capsText),
             )
           : null,
-        h(
-          'div',
-          { className: 'kb-searchbar' },
-          h(
-            'div',
-            { className: 'kb-search' },
-            h(Icon, { name: 'search', size: 14 }),
-            h('input', {
-              ref: searchRef,
-              placeholder: '搜索文件名或正文…',
-              value: query,
-              onChange: (event) => setQuery(event.target.value),
-            }),
-            h('span', { className: 'kb-kbd' }, '⌘K'),
-          ),
-        ),
+        narrow ? null : makeSearchbar(),
         h(
           'div',
           { className: 'kb-actions' },
@@ -3253,6 +3248,24 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
                 hit.snippet ? h('div', { className: 'kb-hit-snippet' }, hit.snippet) : null,
               ),
             );
+
+      const makeSearchbar = () =>
+        h(
+          'div',
+          { className: 'kb-searchbar' },
+          h(
+            'div',
+            { className: 'kb-search' },
+            h(Icon, { name: 'search', size: 14 }),
+            h('input', {
+              ref: searchRef,
+              placeholder: '搜索文件名或正文…',
+              value: query,
+              onChange: (event) => setQuery(event.target.value),
+            }),
+            h('span', { className: 'kb-kbd' }, '⌘K'),
+          ),
+        );
 
       const side = h(
         'div',
@@ -3295,7 +3308,12 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
           ? h(
               'div',
               { className: 'kb-drawer-mask', onMouseDown: () => setDrawer(false) },
-              h('div', { className: 'kb-drawer', onMouseDown: (event) => event.stopPropagation() }, side),
+              h(
+                'div',
+                { className: 'kb-drawer', onMouseDown: (event) => event.stopPropagation() },
+                h('div', { style: { padding: '10px 10px 0' } }, makeSearchbar()),
+                side,
+              ),
             )
           : null;
 
@@ -3432,7 +3450,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
       const statusbar = h(
         'div',
         { className: 'kb-statusbar' },
-        h('span', null, `${rootEntries ? rootEntries.length : 0} 个条目`),
+        h('span', { className: 'st-entries' }, `${rootEntries ? rootEntries.length : 0} 个条目`),
         h('span', null, status?.repo ? (status.dirty ? `${status.dirty} 项未提交` : '已全部提交') : '没有 Git 仓库'),
         status?.branch ? h('span', null, status.branch) : null,
         h('span', { className: 'sp' }),
@@ -3451,7 +3469,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
 
       return h(
         'div',
-        { className: 'kb-app kb-shell', ref: shellRef },
+        { className: cx('kb-app kb-shell', narrow && 'is-narrow'), ref: shellRef },
         header,
         booting
           ? h('div', { className: 'kb-empty' }, h('div', { className: 'kb-spinner' }), h('span', null, '正在读取知识库…'))

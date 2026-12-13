@@ -354,18 +354,42 @@
   .demo button { text-align: left; border: 0; background: transparent; border-radius: 6px; padding: 5px 9px; font-size: 11.5px; color: var(--muted); cursor: pointer; white-space: nowrap; }
   .demo button:hover { background: var(--hover); color: var(--text); }
 
+  #burger { display: none; }
   /* 变体：单栏（目录按需弹出） */
   body.single .pane { display: none; }
   body.single .pane.drawer {
     display: flex; position: fixed; left: 0; top: 50px; bottom: 30px; width: 300px;
     z-index: 50; box-shadow: var(--shadow); border-radius: 0 var(--r-lg) var(--r-lg) 0;
   }
-  #burger { display: none; }
+  
   body.single #burger { display: inline-flex; }
   .scrim { display: none; position: fixed; inset: 50px 0 30px; background: rgba(12,12,10,.18); z-index: 49; }
   body.single .scrim.on { display: block; }
 
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- 窄屏（右栏 / 小窗 / 手机） ---------- */
+@media (max-width: 760px) {
+  .topbar { padding: 0 8px; gap: 6px; }
+  .lib-btn .nm { max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cap .txt { max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .search { display: none; }
+  .pane { display: none; }
+  .pane.drawer {
+    display: flex; position: fixed; left: 0; top: 50px; bottom: 30px; width: 276px; z-index: 70;
+    background: var(--surf); border-right: 1px solid var(--border);
+    box-shadow: 12px 0 40px rgba(0,0,0,.16); border-radius: 0;
+  }
+  .scrim { display: none !important; }
+  #burger { display: inline-flex; }
+  .tab { max-width: 46vw; }
+  .doc { padding: 22px 16px 56px; }
+  .doc h1 { font-size: 21px; }
+  .doc .meta { flex-wrap: wrap; }
+  .statusbar > span:first-child { display: none; }
+  .toast { left: 10px; right: 10px; width: auto; min-width: 0; max-width: none; }
+  .demo { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1040,6 +1064,10 @@ hint: Updates were rejected because the remote contains work that you do not hav
   });
 
   const demoState = new URLSearchParams(location.hash.replace(/^#/, "")).get("demo");
+  if (demoState === "nav") {
+    document.querySelector(".pane").classList.add("drawer");
+    document.getElementById("scrim").classList.add("on");
+  }
   if (demoState === "single") {
     document.body.classList.add("single");
     document.querySelectorAll("[data-demo='single']").forEach((b) => (b.textContent = "切回双栏"));
