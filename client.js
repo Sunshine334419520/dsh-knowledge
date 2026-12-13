@@ -3249,8 +3249,9 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
               ),
             );
 
-      const makeSearchbar = () =>
-        h(
+      // 函数声明（会提升）：顶栏在上面就会用到它
+      function makeSearchbar() {
+        return h(
           'div',
           { className: 'kb-searchbar' },
           h(
@@ -3266,6 +3267,7 @@ button.kb-chip:disabled{opacity:.6;cursor:default}
             h('span', { className: 'kb-kbd' }, '⌘K'),
           ),
         );
+      }
 
       const side = h(
         'div',
