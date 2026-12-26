@@ -89,7 +89,7 @@ dsh plugin --profile desktop add "$PWD"
 
 ## 兼容与限制
 
-- 宿主：DSH 桌面版（macOS / Windows）与浏览器版；Git 2.x。
+- 宿主：DSH `^0.3.0-rc.5`（已在 0.3.0-rc.5 验证），桌面版（macOS / Windows）与浏览器版；Git 2.x。
 - 单文件读取上限 2 MiB，上传上限 32 MiB；超出后只能下载，不能在线编辑。
 - 私有 HTTPS 仓库的令牌按顺序查找：DSH 凭据服务（`DSH_KB_GITHUB_TOKEN` / `DSH_KB_GITLAB_TOKEN` / `DSH_KB_GIT_TOKEN`）→ 环境变量（`GITHUB_TOKEN`、`GH_TOKEN`、`GITLAB_TOKEN` 等）。令牌不进 remote URL、不进命令行参数；SSH 地址直接用本机 ssh 配置。
 - 建库按远端状态分两路：远端为空 → 本地初始化并首推（分支固定 `main`）；远端已有内容 → 先克隆到 `<父目录>/.kb-staging-*` 再落位，保留远端历史与默认分支。远端探不通时只建本地库，之后用「云端未初始化」补推。

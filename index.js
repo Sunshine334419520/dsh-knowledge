@@ -309,17 +309,20 @@ const KB_PROMPT = `知识库（Knowledge Base）是用户本地的资料集合�
 读一个尚未完整读过的文件之前不要用 kb_write 整体覆盖：先 kb_read 拿到 hash，再用 kb_write 的 expectedHash 回写，避免覆盖用户或其他人的修改。`;
 
 function registerPrompt(ctx) {
-  const prompt = ctx.get?.('systemPrompt') ?? ctx.systemPrompt;
-  if (!prompt?.section || typeof ctx.effect !== 'function') return;
-  ctx.effect(
-    () =>
-      prompt.section({
-        name: 'knowledge-base',
-        order: 92,
-        text: KB_PROMPT,
-      }),
-    'knowledge-base: prompt',
-  );
+  if (typeof ctx.inject !== 'function') return;
+  ctx.inject(['systemPrompt'], (inner) => {
+    const prompt = inner.get?.('systemPrompt') ?? inner.systemPrompt;
+    if (!prompt?.section || typeof inner.effect !== 'function') return;
+    inner.effect(
+      () =>
+        prompt.section({
+          name: 'knowledge-base',
+          order: 92,
+          text: KB_PROMPT,
+        }),
+      'knowledge-base: prompt',
+    );
+  });
 }
 
 export function apply(ctx, config = {}) {

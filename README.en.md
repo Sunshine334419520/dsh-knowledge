@@ -88,7 +88,7 @@ There is no build step: edit `client.js` and reload the page; edit `index.js` or
 
 ## Compatibility and limits
 
-- Hosts: DSH desktop (macOS / Windows) and the browser build; Git 2.x.
+- Hosts: DSH `^0.3.0-rc.5` (verified on 0.3.0-rc.5), desktop (macOS / Windows) and the browser build; Git 2.x.
 - A single file reads up to 2 MiB and uploads up to 32 MiB; anything larger can only be downloaded.
 - Tokens for private HTTPS remotes are looked up in order: the DSH credential service (`DSH_KB_GITHUB_TOKEN` / `DSH_KB_GITLAB_TOKEN` / `DSH_KB_GIT_TOKEN`), then environment variables (`GITHUB_TOKEN`, `GH_TOKEN`, `GITLAB_TOKEN`, …). Tokens never appear in the remote URL or on a command line; SSH remotes use your local ssh configuration.
 - Creation has two paths: an empty remote is initialized locally and pushed (branch fixed to `main`); a remote with content is cloned into `<parent>/.kb-staging-*` first and then moved into place, keeping the remote's history and default branch. An unreachable remote falls back to a local-only library, and "Cloud not initialized" pushes it later.
